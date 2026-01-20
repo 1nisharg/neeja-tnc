@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy & Terms - Duchas Technologies</title>
+    <title>Terms & Conditions - Duchas Technologies</title>
     <style>
         * {
             margin: 0;
@@ -13,91 +13,27 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
+            line-height: 1.7;
+            color: #2c3e50;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            padding: 20px;
+            padding: 40px 20px;
         }
 
         .container {
             max-width: 900px;
             margin: 0 auto;
             background: white;
-            border-radius: 16px;
+            border-radius: 20px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             overflow: hidden;
+            animation: slideIn 0.6s ease;
         }
 
-        header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 40px 30px;
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
-
-        header p {
-            font-size: 1.1em;
-            opacity: 0.95;
-        }
-
-        nav {
-            background: #f8f9fa;
-            padding: 20px 30px;
-            border-bottom: 2px solid #e9ecef;
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        nav button {
-            padding: 12px 24px;
-            background: white;
-            border: 2px solid #667eea;
-            color: #667eea;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1em;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        nav button:hover {
-            background: #667eea;
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
-        }
-
-        nav button.active {
-            background: #667eea;
-            color: white;
-        }
-
-        .content {
-            padding: 40px 30px;
-        }
-
-        .section {
-            display: none;
-        }
-
-        .section.active {
-            display: block;
-            animation: fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn {
+        @keyframes slideIn {
             from {
                 opacity: 0;
-                transform: translateY(10px);
+                transform: translateY(30px);
             }
             to {
                 opacity: 1;
@@ -105,107 +41,250 @@
             }
         }
 
-        h2 {
-            color: #667eea;
-            font-size: 1.8em;
-            margin-top: 30px;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid #667eea;
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
         }
 
-        h2:first-child {
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.1;
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .last-updated {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px 40px;
+            text-align: center;
+            font-weight: 600;
+            border-bottom: 3px solid #ffc107;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 1.9em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #667eea;
+            position: relative;
+        }
+
+        h2:first-of-type {
             margin-top: 0;
         }
 
-        h3 {
-            color: #764ba2;
-            font-size: 1.3em;
-            margin-top: 20px;
-            margin-bottom: 10px;
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #764ba2;
         }
 
         p {
-            margin-bottom: 15px;
+            margin-bottom: 18px;
             text-align: justify;
+            font-size: 1.05em;
         }
 
         ul {
-            margin: 15px 0 15px 30px;
+            margin: 20px 0 25px 0;
+            padding-left: 0;
+            list-style: none;
         }
 
         li {
-            margin-bottom: 10px;
+            margin-bottom: 15px;
+            padding-left: 35px;
+            position: relative;
+            font-size: 1.05em;
+        }
+
+        li::before {
+            content: '●';
+            color: #667eea;
+            font-size: 1.3em;
+            position: absolute;
+            left: 10px;
+            top: -2px;
+        }
+
+        strong {
+            color: #764ba2;
+            font-weight: 600;
         }
 
         .highlight {
-            background: #f0f4ff;
-            padding: 20px;
-            border-left: 4px solid #667eea;
-            border-radius: 8px;
-            margin: 20px 0;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8ecff 100%);
+            padding: 25px;
+            border-left: 5px solid #667eea;
+            border-radius: 10px;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.1);
+        }
+
+        .highlight p {
+            margin-bottom: 0;
+            color: #2c3e50;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe8a1 100%);
+            padding: 25px;
+            border-left: 5px solid #ffc107;
+            border-radius: 10px;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2);
+        }
+
+        .warning-box p {
+            margin-bottom: 0;
+            color: #856404;
+            font-weight: 600;
         }
 
         .contact-box {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 25px;
-            border-radius: 12px;
-            margin-top: 30px;
+            padding: 35px;
+            border-radius: 15px;
+            margin-top: 40px;
             text-align: center;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
         }
 
-        .contact-box h3 {
+        .contact-box h2 {
             color: white;
+            border: none;
             margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .contact-box h2::after {
+            display: none;
+        }
+
+        .contact-box p {
+            margin-bottom: 10px;
+            font-size: 1.1em;
         }
 
         .contact-box a {
             color: white;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
             border-bottom: 2px solid white;
-            transition: opacity 0.3s ease;
+            transition: all 0.3s ease;
+            font-size: 1.15em;
         }
 
         .contact-box a:hover {
             opacity: 0.8;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            text-align: center;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .nav-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            padding: 12px 30px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
         }
 
         footer {
             background: #f8f9fa;
-            padding: 20px 30px;
+            padding: 25px 40px;
             text-align: center;
             border-top: 2px solid #e9ecef;
             color: #6c757d;
-        }
-
-        .last-updated {
-            display: inline-block;
-            background: #fff3cd;
-            color: #856404;
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-weight: 600;
-            margin-bottom: 20px;
+            font-size: 1em;
         }
 
         @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            header {
+                padding: 35px 25px;
+            }
+
             header h1 {
-                font-size: 1.8em;
+                font-size: 2em;
+            }
+
+            header p {
+                font-size: 1em;
             }
 
             .content {
-                padding: 30px 20px;
+                padding: 35px 25px;
             }
 
-            nav {
-                padding: 15px 20px;
+            .last-updated {
+                padding: 12px 25px;
             }
 
-            nav button {
-                padding: 10px 18px;
-                font-size: 0.9em;
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .contact-box {
+                padding: 25px 20px;
+            }
+
+            footer {
+                padding: 20px 25px;
             }
         }
     </style>
@@ -213,156 +292,79 @@
 <body>
     <div class="container">
         <header>
-            <h1>Duchas Technologies</h1>
-            <p>Privacy Policy & Terms of Service</p>
+            <h1>Terms & Conditions</h1>
+            <p>Duchas Technologies Pvt Ltd</p>
         </header>
 
-        <nav>
-            <button onclick="showSection('privacy')" class="active" id="privacyBtn">Privacy Policy</button>
-            <button onclick="showSection('terms')" id="termsBtn">Terms & Conditions</button>
-        </nav>
+        <div class="last-updated">
+            Effective Date: 20th January 2026
+        </div>
+
+        <div class="nav-link">
+            <a href="privacy.html">View Privacy Policy →</a>
+        </div>
 
         <div class="content">
-            <!-- Privacy Policy Section -->
-            <div id="privacy" class="section active">
-                <div class="last-updated">Last updated: 20th January 2026</div>
+            <h2>1. Agreement to Terms</h2>
+            <p>By using or accessing the Service provided by Duchas (via website, mobile app or other interface), you ("User") accept and agree to be bound by these Terms & Conditions ("Terms"). If you do not agree, do not use the Service.</p>
 
-                <h2>1. Our Commitment</h2>
-                <p>At Duchas, protecting your privacy is a core commitment. This policy describes how we collect, use, process, store, and protect personal data when you use our voice-to-voice agent service (the "Service"). We believe privacy should be transparent and under your control.</p>
+            <h2>2. Eligibility</h2>
+            <p>You must be at least 18 years old (or the age of majority in your jurisdiction) and legally capable of entering into a contract. By agreeing, you represent that you meet these requirements.</p>
 
-                <h2>2. What We Collect</h2>
-                <p>We collect only what is necessary to provide and operate the Service reliably and securely. Depending on how you use the Service, this may include:</p>
-                <ul>
-                    <li><strong>Account information:</strong> e.g., name, email address, phone number, profile information (if you sign up or register).</li>
-                    <li><strong>Authentication tokens/credentials:</strong> if you connect external integrations (e.g., third-party calendar, email, contacts) via OAuth or similar.</li>
-                    <li><strong>Usage data:</strong> metadata such as session durations, which features are used, timestamps, device or browser type, operating system, crash logs or error data, performance metrics.</li>
-                    <li><strong>Voice data:</strong> Real-time voice commands/audio input that you speak to the agent — but we do not store raw audio recordings long-term by default. Instead, we may convert it to text for processing, and discard the original audio immediately after the command is executed.</li>
-                    <li><strong>Preference and context data:</strong> settings, interaction history, and other information you choose to provide that helps personalize the assistant's responses (such as tone, scheduling habits, or frequently used contacts).</li>
-                </ul>
+            <h2>3. License & Use of Service</h2>
+            <ul>
+                <li>Duchas grants you a non-exclusive, non-transferable, revocable license to use the Service for your personal or authorized business purposes, in compliance with these Terms.</li>
+                <li>You agree not to misuse the Service (e.g., no hacking, reverse engineering, unauthorized access, distribution, replication, or sale).</li>
+            </ul>
 
-                <h2>3. How We Use the Data</h2>
-                <p>We use the collected information for purposes including:</p>
-                <ul>
-                    <li>Providing core functionality of the Service (understanding your voice commands, responding appropriately, integrating with connected services).</li>
-                    <li>Authentication, account management, and support.</li>
-                    <li>Improving and maintaining performance, stability, and reliability of the Service (e.g., diagnostics, bug fixing, usage analytics).</li>
-                    <li>Communicating updates, support messages, and important notices when you consent.</li>
-                    <li>To personalize responses and behaviour of the assistant based on your saved preferences and past interactions (when you enable such features).</li>
-                </ul>
-                <p>We process data based on your consent (e.g., when you permit integrations), to fulfil our contract with you (providing the Service), for legitimate business interests (service maintenance, improvement), and to comply with applicable laws.</p>
-
-                <h2>4. Data Sharing & Disclosure</h2>
-                <ul>
-                    <li>We do not sell or trade your personal data.</li>
-                    <li>We may share data with trusted third-party service providers (such as cloud hosting, speech-processing APIs, analytics providers) — but only under strict confidentiality and only to the extent they are needed to perform on our behalf.</li>
-                    <li>We may disclose information only when required by law (e.g., in response to a lawful request), to protect the safety, rights, or property of Duchas Technologies Private Limited, or in connection with legal proceedings.</li>
-                    <li>In case of a merger, acquisition or business transfer, we will notify users ahead of time and provide choices about how their data is handled.</li>
-                </ul>
-
-                <h2>5. Data Retention</h2>
-                <ul>
-                    <li>We retain account-related information for as long as your account remains active.</li>
-                    <li>Usage metadata (aggregated/anonymized) may be retained for a limited period (e.g., 90 days) for analytics and performance tuning.</li>
-                    <li>Preference and personalization data is retained for as long as your account is active or until you delete it from within the Service, and may be automatically deleted after a period of inactivity that we will specify in the app or on our site.</li>
-                    <li>Raw voice audio: deleted immediately after processing (unless you explicitly grant permission for retention — e.g., for troubleshooting).</li>
-                    <li>Where we convert voice to text, the resulting text may be processed to provide the Service (for example, to draft an email) and, if you enable personalization features, certain extracted preference signals may be stored as part of your account. You can disable personalization at any time in settings.</li>
-                    <li>Support or communication logs may be stored for a longer defined duration (e.g., up to 1–2 years) as necessary for service and support purposes.</li>
-                    <li>Upon account deletion or user request, we permanently delete all personal data within a defined timeframe of 30 days.</li>
-                </ul>
-
-                <h2>6. Your Rights</h2>
-                <p>As a user, you have the right to:</p>
-                <ul>
-                    <li>Access the personal data we hold about you.</li>
-                    <li>Correct or update inaccurate or incomplete data.</li>
-                    <li>Delete your account and request full removal of your personal data.</li>
-                    <li>Restrict or withdraw consent to data processing (e.g., revoke integrations or permissions).</li>
-                    <li>Within the Service, we may provide settings where you can directly view, update, or delete saved preferences and context used for personalization, and where you can disable personalization features altogether.</li>
-                    <li>Receive a copy of your data (data portability) or understand with whom your data was shared (if applicable).</li>
-                </ul>
-                <div class="highlight">
-                    <p><strong>To exercise these rights, contact us at support@duchastech.com. We aim to respond to such requests within 30 days.</strong></p>
-                </div>
-
-                <h2>7. Security</h2>
-                <p>We implement appropriate technical and organizational measures to safeguard your data, including encryption (in transit and at rest), secure authentication, access controls, regular security audits, and other best practices as per industry standards.</p>
-
-                <h2>8. Changes to This Policy</h2>
-                <p>We may update the Privacy Policy from time to time (e.g., to accommodate new features, legal/regulatory changes, or improvements). When we make material changes, we will notify users (e.g., via email or in-app notification) and display the "last updated" date at the top. Continued use of the Service after such updates constitutes acceptance of the revised policy.</p>
-
-                <div class="contact-box">
-                    <h3>Contact Us</h3>
-                    <p>If you have questions, concerns or requests related to privacy or your personal data, please contact us at:</p>
-                    <p><strong>Duchas Technologies Pvt Ltd</strong><br>
-                    Email: <a href="mailto:support@duchastech.com">support@duchastech.com</a></p>
-                </div>
+            <h2>4. Acceptable Use & Prohibited Conduct</h2>
+            <p>You agree not to use the Service for any unlawful, abusive, fraudulent, or harmful purpose. Prohibited uses include (but are not limited to):</p>
+            <ul>
+                <li>Harassment, hate speech, defamation, or illegal content.</li>
+                <li>Uploading or transmitting viruses, malware, or other harmful code.</li>
+                <li>Interfering with the operation, security, or integrity of the Service or its infrastructure.</li>
+                <li>Attempting to circumvent security measures or access unauthorized data.</li>
+            </ul>
+            <div class="warning-box">
+                <p>⚠️ Violation may result in suspension or termination of your access.</p>
             </div>
 
-            <!-- Terms & Conditions Section -->
-            <div id="terms" class="section">
-                <div class="last-updated">Effective Date: 20th January 2026</div>
+            <h2>5. Intellectual Property</h2>
+            <ul>
+                <li>All intellectual property rights (software, design, documentation, trademarks, logos, content, etc.) are owned by Duchas or its licensors.</li>
+                <li>You may not reproduce, distribute, reverse engineer, or create derivative works from the Service, except as explicitly permitted.</li>
+            </ul>
 
-                <h2>1. Agreement to Terms</h2>
-                <p>By using or accessing the Service provided by Duchas (via website, mobile app or other interface), you ("User") accept and agree to be bound by these Terms & Conditions ("Terms"). If you do not agree, do not use the Service.</p>
+            <h2>6. User-Generated Content & External Integrations</h2>
+            <p>If the Service allows you to connect external accounts (e.g., email, calendar, contacts) or otherwise link external data:</p>
+            <ul>
+                <li>You are responsible for ensuring you have the rights and permissions to share that data with Duchas.</li>
+                <li>Duchas is not liable for any loss or misuse of data you share via these integrations (subject to our Privacy Policy and best efforts).</li>
+            </ul>
 
-                <h2>2. Eligibility</h2>
-                <p>You must be at least 18 years old (or the age of majority in your jurisdiction) and legally capable of entering into a contract. By agreeing, you represent that you meet these requirements.</p>
+            <h2>7. Disclaimer & Limitation of Liability</h2>
+            <ul>
+                <li>The Service is provided "as is" and "as available." Duchas disclaims all warranties, whether express or implied, including but not limited to warranties of accuracy, reliability, fitness for a particular purpose, availability, or non-infringement.</li>
+                <li>Under no circumstances shall Duchas (or its affiliates, employees, partners) be liable for any indirect, special, incidental, punitive or consequential damages (including lost profits, data loss, service downtime), arising from your use (or inability to use) the Service, even if advised of the possibility of such damages.</li>
+            </ul>
 
-                <h2>3. License & Use of Service</h2>
-                <ul>
-                    <li>Duchas grants you a non-exclusive, non-transferable, revocable license to use the Service for your personal or authorized business purposes, in compliance with these Terms.</li>
-                    <li>You agree not to misuse the Service (e.g., no hacking, reverse engineering, unauthorized access, distribution, replication, or sale).</li>
-                </ul>
+            <h2>8. Termination</h2>
+            <ul>
+                <li>Duchas may suspend or terminate your access to the Service at any time — without prior notice — if you breach these Terms or engage in prohibited conduct.</li>
+                <li>You may also terminate your account at any time by contacting us, subject to the terms of our Privacy Policy regarding data deletion.</li>
+            </ul>
 
-                <h2>4. Acceptable Use & Prohibited Conduct</h2>
-                <p>You agree not to use the Service for any unlawful, abusive, fraudulent, or harmful purpose. Prohibited uses include (but are not limited to):</p>
-                <ul>
-                    <li>Harassment, hate speech, defamation, or illegal content.</li>
-                    <li>Uploading or transmitting viruses, malware, or other harmful code.</li>
-                    <li>Interfering with the operation, security, or integrity of the Service or its infrastructure.</li>
-                    <li>Attempting to circumvent security measures or access unauthorized data.</li>
-                </ul>
-                <div class="highlight">
-                    <p><strong>Violation may result in suspension or termination of your access.</strong></p>
-                </div>
+            <h2>9. Modifications to Terms</h2>
+            <p>We may modify these Terms from time to time (e.g., for new features, legal reasons, business changes). When we do, we'll post the updated Terms and indicate the effective date. Your continued use after changes constitutes acceptance of the modified Terms.</p>
 
-                <h2>5. Intellectual Property</h2>
-                <ul>
-                    <li>All intellectual property rights (software, design, documentation, trademarks, logos, content, etc.) are owned by Duchas or its licensors.</li>
-                    <li>You may not reproduce, distribute, reverse engineer, or create derivative works from the Service, except as explicitly permitted.</li>
-                </ul>
+            <h2>10. Governing Law & Dispute Resolution</h2>
+            <p>These Terms are governed by the laws of India, without regard to conflict-of-law principles. Any dispute arising from or related to this agreement shall be resolved in the competent courts of Gujarat, India.</p>
 
-                <h2>6. User-Generated Content & External Integrations</h2>
-                <p>If the Service allows you to connect external accounts (e.g., email, calendar, contacts) or otherwise link external data:</p>
-                <ul>
-                    <li>You are responsible for ensuring you have the rights and permissions to share that data with Duchas.</li>
-                    <li>Duchas is not liable for any loss or misuse of data you share via these integrations (subject to our Privacy Policy and best efforts).</li>
-                </ul>
-
-                <h2>7. Disclaimer & Limitation of Liability</h2>
-                <ul>
-                    <li>The Service is provided "as is" and "as available." Duchas disclaims all warranties, whether express or implied, including but not limited to warranties of accuracy, reliability, fitness for a particular purpose, availability, or non-infringement.</li>
-                    <li>Under no circumstances shall Duchas (or its affiliates, employees, partners) be liable for any indirect, special, incidental, punitive or consequential damages (including lost profits, data loss, service downtime), arising from your use (or inability to use) the Service, even if advised of the possibility of such damages.</li>
-                </ul>
-
-                <h2>8. Termination</h2>
-                <ul>
-                    <li>Duchas may suspend or terminate your access to the Service at any time — without prior notice — if you breach these Terms or engage in prohibited conduct.</li>
-                    <li>You may also terminate your account at any time by contacting us, subject to the terms of our Privacy Policy regarding data deletion.</li>
-                </ul>
-
-                <h2>9. Modifications to Terms</h2>
-                <p>We may modify these Terms from time to time (e.g., for new features, legal reasons, business changes). When we do, we'll post the updated Terms and indicate the effective date. Your continued use after changes constitutes acceptance of the modified Terms.</p>
-
-                <h2>10. Governing Law & Dispute Resolution</h2>
-                <p>These Terms are governed by the laws of India, without regard to conflict-of-law principles. Any dispute arising from or related to this agreement shall be resolved in the competent courts of Gujarat, India.</p>
-
-                <div class="contact-box">
-                    <h3>Contact Information</h3>
-                    <p>For any questions about these Terms or to contact us:</p>
-                    <p><strong>Duchas Technologies Pvt Ltd</strong><br>
-                    Email: <a href="mailto:support@duchastech.com">support@duchastech.com</a></p>
-                </div>
+            <div class="contact-box">
+                <h2>11. Contact Information</h2>
+                <p>For any questions about these Terms or to contact us:</p>
+                <p><strong>Duchas Technologies Pvt Ltd</strong></p>
+                <p>Email: <a href="mailto:support@duchastech.com">support@duchastech.com</a></p>
             </div>
         </div>
 
@@ -370,25 +372,5 @@
             <p>&copy; 2026 Duchas Technologies Pvt Ltd. All rights reserved.</p>
         </footer>
     </div>
-
-    <script>
-        function showSection(sectionId) {
-            const sections = document.querySelectorAll('.section');
-            const buttons = document.querySelectorAll('nav button');
-            
-            sections.forEach(section => {
-                section.classList.remove('active');
-            });
-            
-            buttons.forEach(button => {
-                button.classList.remove('active');
-            });
-            
-            document.getElementById(sectionId).classList.add('active');
-            document.getElementById(sectionId + 'Btn').classList.add('active');
-            
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    </script>
 </body>
 </html>
